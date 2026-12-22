@@ -3,11 +3,10 @@ package wo1261931780.JOSPexaminationSystemJava.controller;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.util.DigestUtils;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import wo1261931780.JOSPexaminationSystemJava.config.ShowResult;
 import wo1261931780.JOSPexaminationSystemJava.entity.AccountRole;
@@ -18,29 +17,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by Intellij IDEA.
- * Project:JOSP-javaFirst
- * Package:wo1261931780.javaFirst.controller
- *
- * @author liujiajun_junw
- * @Date 2023-03-20-08  星期四
- * @description
+ * Authentication endpoints using BCrypt password verification.
  */
 @RestController
 public class LoginController {
+	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
 	@Autowired
 	private LoginUserService loginUserService;
+
 	@PostMapping("/login")
 	public ShowResult<LoginUser> userLogin(@RequestBody LoginUser loginUser) {
 		if (loginUser == null || StrUtil.isBlank(loginUser.getUsername()) || StrUtil.isBlank(loginUser.getPassword())) {
 			return ShowResult.sendError("用户名或密码不能为空");
 		}
 		LambdaQueryWrapper<LoginUser> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-		String passwordMd5DigestAsHex = DigestUtils.md5DigestAsHex(loginUser.getPassword().getBytes());
-		lambdaQueryWrapper.eq(LoginUser::getUsername, loginUser.getUsername())
-				.eq(LoginUser::getPassword, passwordMd5DigestAsHex);
-		LoginUser userServiceOne = loginUserService.getOne(lambdaQueryWrapper);
-		if (userServiceOne == null) {
+		lambdaQueryWrapper.eq(LoginUser::getUsername, loginUser.getUsername());
+		LoginUser userServiceOne = loginUserService.getOne(lambdaQueryWrapper, false);
+		if (userServiceOne == null || userServiceOne.getPassword() == null
+				|| !passwordEncoder.matches(loginUser.getPassword(), userServiceOne.getPassword())) {
 			return ShowResult.sendError("账号或密码错误");
 		}
 		userServiceOne.setPassword(null);

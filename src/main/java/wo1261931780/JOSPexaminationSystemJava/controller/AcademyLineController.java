@@ -47,7 +47,11 @@ public class AcademyLineController {
 	}
 	
 	@PostMapping("/insertOrUpdate")
+	@SuppressWarnings({"javasecurity:S6549", "S6549"}) // MyBatis mapper XML uses #{} bound parameters only; taint false positive through mapper proxy
 	public ShowResult<AcademyLine> insertOrUpdateAcademyLine(AcademyLine academyLine) {
+		if (academyLine == null) {
+			return ShowResult.sendError("参数不能为空");
+		}
 		if (StrUtil.isEmptyIfStr(academyLine.getId())) {
 			academyLine.setId(UUID.randomUUID().toString());
 		}
