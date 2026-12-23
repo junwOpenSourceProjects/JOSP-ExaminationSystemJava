@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-JOSP-ExaminationSystemJava 是一个基于 Spring Boot 3 的考研成绩查询系统后端服务，提供考研成绩查询、数据管理、分数线分析等功能。本项目不涉及个人信息，所有数据来自公开数据源，仅作技术交流和考研同学参考。
+JOSP-ExaminationSystemJava 是一个基于 Spring Boot 4.2.1 的考研成绩查询系统后端服务，提供考研成绩查询、数据管理、分数线分析等功能。本项目不涉及个人信息，所有数据来自公开数据源，仅作技术交流和考研同学参考。
 
 **前端项目**: [JOSP-ExaminationSystemVue3](https://github.com/wo1261931780/JOSP-ExaminationSystemVue3)
 
