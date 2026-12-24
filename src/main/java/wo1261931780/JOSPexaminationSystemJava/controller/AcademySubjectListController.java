@@ -72,12 +72,9 @@ public class AcademySubjectListController {
 		}
 		// 成绩统计为list,计算各科均分,最高最低分
 		int[] checkedAverageScore = new int[scoreInfos.size()];
-		int[] reviewListAverageScore = new int[scoreInfos.size()];
-		
-		scoreInfos.forEach(scoreInfo -> {
-			checkedAverageScore[0] = scoreInfo.getScoreTotalFirst();
-			// TODO: 2023/4/13 下午继续完成
-		});
+		for (int i = 0; i < scoreInfos.size(); i++) {
+			checkedAverageScore[i] = scoreInfos.get(i).getScoreTotalFirst();
+		}
 		OptionalDouble average = Arrays.stream(checkedAverageScore).average();
 		academySubjectListDTO.setCheckedAverageScore(average);
 		// 如果没有复试成绩,补充查询backup表

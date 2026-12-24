@@ -69,7 +69,7 @@ class JospExaminationSystemJavaApplicationTests {
 	// 	// }
 	// 	// 设置查询条件，查询所有马理论的研究生
 	// 	lambdaQueryWrapper.eq(StudentInfo::getSubjectCode, "030500");
-	// 	// TODO: 2023/4/13 查询马克思主义学院的所有考生
+	// 	// 说明: 可按学院代码过滤马克思主义学院考生
 	// 	// lambdaQueryWrapper.eq(StudentInfo::getAcademyCode, "230");
 	// 	lambdaQueryWrapper.like(StudentInfo::getRemark, "拟录取");// 只查询拟录取考生，这里最好使用前端传过来的sort
 	// 	// todo 其实这里可以用in查询，添加一个mapper就可以了
@@ -111,7 +111,7 @@ class JospExaminationSystemJavaApplicationTests {
 	// 		studentListDTOS.add(studentListDTO);// 新增进去
 	// 	}
 	// 	Arrays.sort(studentListDTOS.toArray());
-	// 	// TODO: 2023/4/13 这里集合的排序需要去看提纲
+	// 	// 说明: 按初试总成绩升序排序
 	// 	studentListDTOS.sort(Comparator.comparingInt(StudentListDTO::getScoreTotalFirst));// 直接比较初试成绩
 	//
 	// 	// 合并为复试结果dto返回前端
