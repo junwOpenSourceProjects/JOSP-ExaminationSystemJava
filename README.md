@@ -48,7 +48,7 @@ graph TB
     end
 
     subgraph Data["数据层"]
-        MyBatisPlus["MyBatis-Plus 3.5.16"]
+        MyBatisPlus["MyBatis-Plus 3.5.19"]
         MySQL["MySQL 8.0+"]
     end
 
@@ -178,15 +178,15 @@ erDiagram
 
 | 分类 | 技术 | 版本 | 说明 |
 |------|------|------|------|
-| 核心框架 | Spring Boot | 3.5.3 | 后端核心框架 |
+| 核心框架 | Spring Boot | 4.2.1 | 后端核心框架 |
 | 开发语言 | Java | 25 | JDK 版本要求 |
-| ORM 框架 | MyBatis-Plus | 3.5.16 | 数据库访问增强 |
+| ORM 框架 | MyBatis-Plus | 3.5.19 | 数据库访问增强 |
 | 数据库 | MySQL | 8.0+ | 关系型数据库 |
-| API 文档 | Knife4j | 4.5.0 | OpenAPI 3 接口文档 |
-| 工具库 | Hutool | 5.8.41 | Java 工具集 |
-| JSON 处理 | Fastjson2 | 2.0.61 | 高性能 JSON 解析 |
-| 代码简化 | Lombok | 1.18.38 | 简化 Java 代码 |
-| 模板引擎 | Velocity | 2.4.1 | 代码生成器模板 |
+| API 文档 | Knife4j | 5.0.0 | OpenAPI 3 接口文档 |
+| 工具库 | Hutool | 5.8.48 | Java 工具集 |
+| JSON 处理 | Fastjson2 | 2.0.67 | 高性能 JSON 解析 |
+| 代码简化 | Lombok | 1.18.48 | 简化 Java 代码 |
+| 模板引擎 | Velocity | 2.5 | 代码生成器模板 |
 | 文件上传 | Commons-FileUpload | 1.6.0 | 文件上传组件 |
 | 构建工具 | Maven | 3.6+ | 项目构建管理 |
 

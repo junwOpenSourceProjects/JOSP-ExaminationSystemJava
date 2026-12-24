@@ -1,13 +1,14 @@
 package wo1261931780.JOSPexaminationSystemJava.controller;
 
-import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import wo1261931780.JOSPexaminationSystemJava.DTO.LoginRequest;
 import wo1261931780.JOSPexaminationSystemJava.config.ShowResult;
 import wo1261931780.JOSPexaminationSystemJava.entity.AccountRole;
 import wo1261931780.JOSPexaminationSystemJava.entity.LoginUser;
@@ -27,15 +28,12 @@ public class LoginController {
 	private LoginUserService loginUserService;
 
 	@PostMapping("/login")
-	public ShowResult<LoginUser> userLogin(@RequestBody LoginUser loginUser) {
-		if (loginUser == null || StrUtil.isBlank(loginUser.getUsername()) || StrUtil.isBlank(loginUser.getPassword())) {
-			return ShowResult.sendError("用户名或密码不能为空");
-		}
+	public ShowResult<LoginUser> userLogin(@Valid @RequestBody LoginRequest loginRequest) {
 		LambdaQueryWrapper<LoginUser> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-		lambdaQueryWrapper.eq(LoginUser::getUsername, loginUser.getUsername());
+		lambdaQueryWrapper.eq(LoginUser::getUsername, loginRequest.getUsername());
 		LoginUser userServiceOne = loginUserService.getOne(lambdaQueryWrapper, false);
 		if (userServiceOne == null || userServiceOne.getPassword() == null
-				|| !passwordEncoder.matches(loginUser.getPassword(), userServiceOne.getPassword())) {
+				|| !passwordEncoder.matches(loginRequest.getPassword(), userServiceOne.getPassword())) {
 			return ShowResult.sendError("账号或密码错误");
 		}
 		userServiceOne.setPassword(null);

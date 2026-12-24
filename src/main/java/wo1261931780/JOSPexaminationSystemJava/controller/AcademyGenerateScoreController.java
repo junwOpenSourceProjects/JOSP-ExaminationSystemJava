@@ -2,7 +2,13 @@ package wo1261931780.JOSPexaminationSystemJava.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,14 +31,15 @@ import wo1261931780.JOSPexaminationSystemJava.service.NationalLineService;
  */
 @RestController
 @RequestMapping("/academy/score/generate")
+@Validated
 public class AcademyGenerateScoreController {
 	@Autowired
 	private AcademyGenerateScoreService academyGenerateScoreService;
 	
 	@GetMapping("/list")
-	public ShowResult<Page<AcademyGenerateScore>> showMeAcademyGenerateScorePage(@RequestParam Integer page
-			, @RequestParam Integer limit
-			, @RequestParam String sort
+	public ShowResult<Page<AcademyGenerateScore>> showMeAcademyGenerateScorePage(@RequestParam @NotNull(message = "页码不能为空") @Min(value = 1, message = "页码必须大于等于1") Integer page
+			, @RequestParam @NotNull(message = "每页条数不能为空") @Min(value = 1, message = "每页条数必须大于等于1") @Max(value = 1000, message = "每页条数不能超过1000") Integer limit
+			, @RequestParam @NotBlank(message = "排序字段不能为空") String sort
 			, String studentName, String subjectCode, String type) {
 		Page<AcademyGenerateScore> pageInfo = new Page<>();// 页码，每页条数
 		pageInfo.setCurrent(page);// 当前页
@@ -43,7 +50,7 @@ public class AcademyGenerateScoreController {
 		return ShowResult.sendSuccess(testPage);
 	}
 	@PostMapping("/insertOrUpdate")
-	public ShowResult<AcademyGenerateScore> insertOrUpdateAcademyGenerateScore(AcademyGenerateScore academyGenerateScore) {
+	public ShowResult<AcademyGenerateScore> insertOrUpdateAcademyGenerateScore(@Valid AcademyGenerateScore academyGenerateScore) {
 		boolean saveOrUpdate = academyGenerateScoreService.insertOrUpdate(academyGenerateScore);
 		if (saveOrUpdate) {
 			return ShowResult.sendSuccess(academyGenerateScore);

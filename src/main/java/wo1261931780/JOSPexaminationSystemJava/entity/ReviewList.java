@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -48,6 +50,8 @@ public class ReviewList implements Serializable {
      */
     @TableField(value = "student_name")
     @Schema(description = "学生姓名")
+    @NotBlank(message = "学生姓名不能为空")
+    @Size(max = 50, message = "学生姓名长度不能超过50")
     private String studentName;
 
     /**

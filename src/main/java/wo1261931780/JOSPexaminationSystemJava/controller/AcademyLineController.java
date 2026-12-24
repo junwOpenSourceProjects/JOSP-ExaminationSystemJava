@@ -3,7 +3,13 @@ package wo1261931780.JOSPexaminationSystemJava.controller;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,14 +34,15 @@ import java.util.UUID;
  */
 @RestController
 @RequestMapping("/academy/line")
+@Validated
 public class AcademyLineController {
 	@Autowired
 	private AcademyLineService academyLineService;
 	
 	@GetMapping("/list")
-	public ShowResult<Page<AcademyLine>> showMeAcademyLinePage(@RequestParam Integer page
-			, @RequestParam Integer limit
-			, @RequestParam String sort
+	public ShowResult<Page<AcademyLine>> showMeAcademyLinePage(@RequestParam @NotNull(message = "页码不能为空") @Min(value = 1, message = "页码必须大于等于1") Integer page
+			, @RequestParam @NotNull(message = "每页条数不能为空") @Min(value = 1, message = "每页条数必须大于等于1") @Max(value = 1000, message = "每页条数不能超过1000") Integer limit
+			, @RequestParam @NotBlank(message = "排序字段不能为空") String sort
 			, String studentName, String subjectCode, String type) {
 		Page<AcademyLine> pageInfo = new Page<>();// 页码，每页条数
 		pageInfo.setCurrent(page);// 当前页
@@ -48,7 +55,7 @@ public class AcademyLineController {
 	
 	@PostMapping("/insertOrUpdate")
 	@SuppressWarnings({"javasecurity:S6549", "S6549"}) // MyBatis mapper XML uses #{} bound parameters only; taint false positive through mapper proxy
-	public ShowResult<AcademyLine> insertOrUpdateAcademyLine(AcademyLine academyLine) {
+	public ShowResult<AcademyLine> insertOrUpdateAcademyLine(@Valid AcademyLine academyLine) {
 		if (academyLine == null) {
 			return ShowResult.sendError("参数不能为空");
 		}

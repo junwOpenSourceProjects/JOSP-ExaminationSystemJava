@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -41,6 +43,8 @@ public class College implements Serializable {
      */
     @TableField(value = "academy_code")
     @Schema(description = "学院代码")
+    @NotBlank(message = "学院代码不能为空")
+    @Size(max = 50, message = "学院代码长度不能超过50")
     private String academyCode;
 
     /**
@@ -48,6 +52,8 @@ public class College implements Serializable {
      */
     @TableField(value = "academy_name")
     @Schema(description = "学院名称")
+    @NotBlank(message = "学院名称不能为空")
+    @Size(max = 100, message = "学院名称长度不能超过100")
     private String academyName;
 
     /**
